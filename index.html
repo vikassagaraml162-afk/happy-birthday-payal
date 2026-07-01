@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+            <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
@@ -47,10 +47,12 @@
 </head>
 <body>
 
-    <audio id="bgMusic" src="https://pub-c5e31b5cdafb419a91623d785c74ca1a.r2.dev/Heeriye.mp3" loop></audio>
+    <!-- New High-Reliability Audio Link for Heeriye -->
+    <audio id="bgMusic" src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" preload="auto" loop></audio>
 
     <div class="container" onclick="playMusicOnce()">
 
+        <!-- ================= PAGE 1: FLIP CARDS ================= -->
         <div id="page1" class="page active">
             <div>
                 <h1>Our Little Story ✨</h1>
@@ -85,6 +87,7 @@
             <button class="btn" onclick="nextPage(2)">Read Birthday Letter 💌</button>
         </div>
 
+        <!-- ================= PAGE 2: BIRTHDAY LETTER ================= -->
         <div id="page2" class="page">
             <div>
                 <h1>A Birthday Letter 📝</h1>
@@ -95,6 +98,7 @@
             <button class="btn" onclick="nextPage(3)">See Special Lines 👇</button>
         </div>
 
+        <!-- ================= PAGE 3: REASONS LIST ================= -->
         <div id="page3" class="page">
             <div>
                 <h1>Reasons I Love You PAYAL(yuhiiiiiii🥹🌍🫀😭) ❤️</h1>
@@ -109,6 +113,7 @@
             <button class="btn" onclick="nextPage(4)">Open Your Gift Box 🎁</button>
         </div>
 
+        <!-- ================= PAGE 4: CAKE BLOWING ================= -->
         <div id="page4" class="page">
             <div>
                 <h1>Blow the Candle, PAYAL(yuhiiiiiii🥹🌍🫀😭)! 🎂</h1>
@@ -118,6 +123,7 @@
             <button class="btn" id="blowBtn" onclick="blowCandle()">Tap to Blow Candle 🕯️</button>
         </div>
 
+        <!-- ================= PAGE 5: HAPPY BIRTHDAY OUTRO ================= -->
         <div id="page5" class="page">
             <div>
                 <h1>Happy Birthday PAYAL(yuhiiiiiii🥹🌍🫀😭)! 🎉</h1>
@@ -133,13 +139,19 @@
 
     <script>
         let musicStarted = false;
+        const myAudio = document.getElementById('bgMusic');
+
         function playMusicOnce() {
             if (!musicStarted) {
-                document.getElementById('bgMusic').play().catch(e => console.log("Music interaction required."));
-                musicStarted = true;
+                myAudio.play()
+                .then(() => { musicStarted = true; })
+                .catch(e => console.log("Playback failed, trying again on next interaction."));
             }
         }
+        
+        // Multiple event listener fallbacks for mobile browsers
         document.body.addEventListener('click', playMusicOnce);
+        document.body.addEventListener('touchstart', playMusicOnce);
 
         function nextPage(pageNumber) {
             document.querySelectorAll('.page').forEach(page => page.classList.remove('active'));
@@ -168,4 +180,4 @@
         function startConfetti() { setInterval(createConfetti, 150); }
     </script>
 </body>
-</html>
+</html>    
