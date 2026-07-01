@@ -47,8 +47,8 @@
 </head>
 <body>
 
-    <!-- New High-Reliability Audio Link for Heeriye -->
-    <audio id="bgMusic" src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" preload="auto" loop></audio>
+    <!-- Updated High-Quality Link for Heeriye Song -->
+    <audio id="bgMusic" src="https://pagalfree.com/musics/128-Heeriye%20(Feat.%20Arijit%20Singh)%20-%20Jasleen%20Royal%20128%20Kbps.mp3" preload="auto" loop></audio>
 
     <div class="container" onclick="playMusicOnce()">
 
@@ -149,7 +149,6 @@
             }
         }
         
-        // Multiple event listener fallbacks for mobile browsers
         document.body.addEventListener('click', playMusicOnce);
         document.body.addEventListener('touchstart', playMusicOnce);
 
@@ -180,4 +179,4 @@
         function startConfetti() { setInterval(createConfetti, 150); }
     </script>
 </body>
-</html>
+</html>           
