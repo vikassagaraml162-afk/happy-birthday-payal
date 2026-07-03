@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+     <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
@@ -13,12 +13,16 @@
         }
         * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', sans-serif; }
         body { background-color: var(--bg-color); color: var(--text-color); display: flex; justify-content: center; align-items: center; min-height: 100vh; padding: 20px; }
-        .container { width: 100%; max-width: 450px; background: white; border-radius: 20px; padding: 25px; box-shadow: 0 10px 30px rgba(255, 101, 163, 0.2); text-align: center; position: relative; z-index: 2; }
+        .container { width: 100%; max-width: 450px; background: white; border-radius: 20px; padding: 25px; box-shadow: 0 10px 30px rgba(255, 101, 163, 0.2); text-align: center; position: relative; }
         .page { display: none; animation: fadeIn 0.5s ease-in-out forwards; }
         .page.active { display: flex; flex-direction: column; justify-content: space-between; align-items: center; min-height: 520px; }
         @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
         h1 { color: var(--dark-pink); margin-bottom: 10px; font-size: 22px; }
         p { font-size: 15px; line-height: 1.5; color: #666; }
+        
+        /* Direct Music Link Button Style */
+        .music-btn { background-color: #ff4757; color: white; border: none; padding: 10px 20px; font-size: 14px; font-weight: bold; border-radius: 20px; cursor: pointer; text-decoration: none; display: inline-block; margin-bottom: 15px; box-shadow: 0 4px 10px rgba(255, 71, 87, 0.3); }
+        
         .btn { background-color: var(--primary-pink); color: white; border: none; padding: 12px 25px; font-size: 15px; font-weight: bold; border-radius: 25px; cursor: pointer; transition: 0.3s; margin-top: 15px; box-shadow: 0 4px 15px rgba(255, 101, 163, 0.4); width: 85%; }
         .btn:hover { background-color: var(--dark-pink); transform: scale(1.02); }
         .card-grid { display: grid; grid-template-columns: repeat(2, 130px); gap: 15px; justify-content: center; margin: 15px 0; }
@@ -43,21 +47,17 @@
         .gift-box:hover { transform: scale(1.1); }
         .confetti { position: absolute; width: 8px; height: 8px; opacity: 0.7; position: fixed; top: -10px; z-index: 999; animation: fall linear infinite; }
         @keyframes fall { to { transform: translateY(105vh) rotate(360deg); } }
-        #player-container { position: absolute; width: 1px; height: 1px; opacity: 0; overflow: hidden; pointer-events: none; }
     </style>
 </head>
 <body>
 
-    <!-- Hidden Official YouTube Player for Heeriye -->
-    <div id="player-container">
-        <div id="yt-player"></div>
-    </div>
-
-    <div class="container" onclick="startMusic()">
+    <div class="container">
 
         <!-- ================= PAGE 1: FLIP CARDS ================= -->
         <div id="page1" class="page active">
             <div>
+                <!-- Direct Link to Official Heeriye Song on YouTube -->
+                <a href="https://www.youtube.com/watch?v=gJLVTKhTfFk" target="_blank" class="music-btn">🎵 Play Background Music First</a>
                 <h1>Our Little Story ✨</h1>
                 <p>Flip the cards to reveal the magic...</p>
             </div>
@@ -141,38 +141,6 @@
     </div>
 
     <script>
-        // Load YouTube IFrame Player API
-        var tag = document.createElement('script');
-        tag.src = "https://www.youtube.com/iframe_api";
-        var firstScriptTag = document.getElementsByTagName('script')[0];
-        firstScriptTag.parentNode.insertBefore(tag, firstScriptTag);
-
-        var player;
-        function onYouTubeIframeAPIReady() {
-            player = new YT.Player('yt-player', {
-                height: '1',
-                width: '1',
-                videoId: 'gJLVTKhTfFk', // Heeriye Official Video ID
-                playerVars: {
-                    'autoplay': 0,
-                    'controls': 0,
-                    'loop': 1,
-                    'playlist': 'gJLVTKhTfFk'
-                }
-            });
-        }
-
-        let musicStarted = false;
-        function startMusic() {
-            if (!musicStarted && player && typeof player.playVideo === 'function') {
-                player.playVideo();
-                musicStarted = true;
-            }
-        }
-
-        document.body.addEventListener('click', startMusic);
-        document.body.addEventListener('touchstart', startMusic);
-
         function nextPage(pageNumber) {
             document.querySelectorAll('.page').forEach(page => page.classList.remove('active'));
             document.getElementById('page' + pageNumber).classList.add('active');
@@ -200,4 +168,4 @@
         function startConfetti() { setInterval(createConfetti, 150); }
     </script>
 </body>
-</html>
+</html>               
